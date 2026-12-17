@@ -99,7 +99,7 @@ static void interrupt_handler(int i) {
 
 static void start_interrupt_handler(void) {
     struct sigaction act;
-    bzero(&act, sizeof(act));
+    memset(&act, 0, sizeof(act));
     act.sa_handler = &interrupt_handler;
     sigaction(SIGINT, &act, NULL);
 }

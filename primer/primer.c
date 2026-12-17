@@ -275,6 +275,7 @@ void parse_args(int argc, char* argv[]) {
     int got_interval_arg = 0, got_rate_arg = 0; // For exclusivity check
     int got_max_delay = 0, got_max_delay_2 = 0; // For exclusivity check
     int opt;
+    double interval;
     while ((opt = getopt(argc, argv, "c:dg:hi:I:jo:Pqr:s:t:u:Vw:W:x:X:")) != -1) {
         switch (opt) {
             case 'c':
@@ -290,7 +291,7 @@ void parse_args(int argc, char* argv[]) {
                 printf("%s", help_string);
                 exit(0);
             case 'i':
-                double interval = atof(optarg);
+                interval = atof(optarg);
                 if (interval <= 0) {
                     lambda = -1;
                 } else {
@@ -470,8 +471,8 @@ int main(int argc, char* argv[]) {
     char packet[packet_size];
     memset(packet, 0, packet_size);
     struct udphdr* udph = (struct udphdr*)packet;
-    udph->source = htons(9);
-    udph->dest = htons(9); // Discard protocol
+    udph->source = htons(12345);
+    udph->dest = htons(80);
     udph->len=htons(packet_size);
     udph->check=0;
 

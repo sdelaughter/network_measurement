@@ -116,7 +116,7 @@ static void interrupt_handler(int i) {
 
 static void start_interrupt_handler(void) {
     struct sigaction act;
-    bzero(&act, sizeof(act));
+    memset(&act, 0, sizeof(act));
     act.sa_handler = &interrupt_handler;
     sigaction(SIGINT, &act, NULL);
 }
@@ -371,6 +371,7 @@ void parse_args(int argc, char* argv[]) {
     int got_interval_arg = 0, got_rate_arg = 0; // For exclusivity check
     int got_max_delay = 0, got_max_delay_2 = 0; // For exclusivity check
     int opt;
+    double interval;
     while ((opt = getopt(argc, argv, "c:dg:hi:I:jo:Pqr:s:t:u:Vw:W:x:X:")) != -1) {
         switch (opt) {
             case 'c':
@@ -386,7 +387,7 @@ void parse_args(int argc, char* argv[]) {
                 printf("%s", help_string);
                 exit(0);
             case 'i':
-                double interval = atof(optarg);
+                interval = atof(optarg);
                 if (interval <= 0) {
                     lambda = -1;
                 } else {

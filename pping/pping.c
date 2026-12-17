@@ -33,7 +33,7 @@ gcc -O2 -Wall -o pping pping.c -lm
 
 #define SEQ_TABLE_SIZE  65536   // Max number of sequence/timestamp mappings to store before wrapping
 #define DRY_RUN 0               // Print argument values and exit, for debugging purposes
-#define VERSION "0.2"
+#define VERSION "0.2.1"
 
 #define ICMP_TYPE_ECHO_REQUEST 8
 #define ICMP_TYPE_ECHO_REPLY 0

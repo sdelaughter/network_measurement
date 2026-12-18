@@ -45,6 +45,8 @@ Options:\n\
     -h                  Show this help message and exit.\n\
     -i <interval>       Wait <interval> seconds between packets (on average, if using -P or -u). Mutually exclusive with -r. Default: 1.\n\
     -I <interface>      Bind to the network interface with name <interface>.\n\
+    -n <src_port>       Set the source port number to <src_port>. Default: 12345.\n\
+    -N <dst_port>       Set the destination port number to <dst_port>. Default: 80.\n\
     -o <offset>         Time packets so that the fractional portion of their timestamps are the same as that of <offset> (in seconds).\n\
     -P                  Use a Poisson distribution insted of a fixed interval delay between packets.\n\
     -q                  Enable quiet mode, to print only summary statistics with no per-packet output.\n\
@@ -80,6 +82,8 @@ static double   uniform_range = 0.0;
 static int      group_size = 1;
 static int      set_ttl = 1; // TTL=1 to drop immediately
 static double   offset_seconds = -1.0;
+static int      src_port = 12345;
+static int      dst_port = 80;
 
 // Initialize other static variables
 static int sock;
@@ -276,7 +280,7 @@ void parse_args(int argc, char* argv[]) {
     int got_max_delay = 0, got_max_delay_2 = 0; // For exclusivity check
     int opt;
     double interval;
-    while ((opt = getopt(argc, argv, "c:dg:hi:I:jo:Pqr:s:t:u:Vw:W:x:X:")) != -1) {
+    while ((opt = getopt(argc, argv, "c:dg:hi:I:jn:N:o:Pqr:s:t:u:Vw:W:x:X:")) != -1) {
         switch (opt) {
             case 'c':
                 count = atoi(optarg);
@@ -301,6 +305,12 @@ void parse_args(int argc, char* argv[]) {
                 break;
             case 'I':
                 bind_ifname = optarg;
+                break;
+            case 'n':
+                src_port = atoi(optarg);
+                break;
+            case 'N':
+                dst_port = atoi(optarg);
                 break;
             case 'o':
                 offset_seconds = atof(optarg);
@@ -471,8 +481,8 @@ int main(int argc, char* argv[]) {
     char packet[packet_size];
     memset(packet, 0, packet_size);
     struct udphdr* udph = (struct udphdr*)packet;
-    udph->source = htons(12345);
-    udph->dest = htons(80);
+    udph->source = htons(src_port);
+    udph->dest = htons(dst_port);
     udph->len=htons(packet_size);
     udph->check=0;
 

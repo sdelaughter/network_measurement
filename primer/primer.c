@@ -431,8 +431,10 @@ void parse_args(int argc, char* argv[]) {
             Socket Debug: %u\n\
             Set TTL: %u\n\
             Uniform Range: %f\n\
-            Do Poisson: %u\n",
-            target_ip, bind_ifname, count, group_size, quiet, lambda, packet_size, duration, timeout, max_delay, max_delay_2, sock_debug, set_ttl, uniform_range, do_poisson
+            Do Poisson: %u\n\
+            Source Port: %u\n\
+            Destination Port: %u\n",
+            target_ip, bind_ifname, count, group_size, quiet, lambda, packet_size, duration, timeout, max_delay, max_delay_2, sock_debug, set_ttl, uniform_range, do_poisson, src_port, dst_port
         );
         exit(0);
     #endif
